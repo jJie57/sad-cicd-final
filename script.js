@@ -1,17 +1,19 @@
-const filterButtons = document.querySelectorAll(".filter-btn");
-const scheduleCards = document.querySelectorAll(".schedule-list .card");
+document.addEventListener("DOMContentLoaded", () => {
+  const buttons = document.querySelectorAll(".filter-btn");
+  const items = document.querySelectorAll(".schedule-item");
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const selectedFilter = button.dataset.filter;
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedSession = button.getAttribute("data-session");
 
-    filterButtons.forEach((btn) => btn.classList.remove("active"));
-    button.classList.add("active");
+      buttons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
 
-    scheduleCards.forEach((card) => {
-      const slot = card.dataset.slot;
-      const matches = selectedFilter === "all" || slot === selectedFilter;
-      card.classList.toggle("is-hidden", !matches);
+      items.forEach((item) => {
+        const itemSession = item.getAttribute("data-session");
+        const shouldShow = selectedSession === "all" || itemSession === selectedSession;
+        item.classList.toggle("is-hidden", !shouldShow);
+      });
     });
   });
 });
