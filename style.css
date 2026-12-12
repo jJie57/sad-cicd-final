@@ -141,6 +141,13 @@ h1 {
   font-size: 0.95rem;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
 .btn-primary {
   display: inline-block;
   background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
@@ -149,13 +156,38 @@ h1 {
   font-weight: 700;
   padding: 11px 22px;
   border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
   box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
-  transition: transform 0.15s ease, filter 0.2s ease;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary:hover {
   filter: brightness(0.96);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(236, 72, 153, 0.32);
+}
+
+.btn-secondary-pink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: var(--primary-hover);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #f472b6;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary-pink:hover {
+  background: #fff0f6;
+  transform: translateY(-2px);
 }
 
 .section {
@@ -213,6 +245,7 @@ h2 {
 .filter-btn:hover {
   background: #fce7f3;
   color: var(--primary-hover);
+  transform: translateY(-1px);
 }
 
 .filter-btn.active {
@@ -235,6 +268,12 @@ h2 {
   border: 1.5px solid var(--border);
   border-radius: 16px;
   background: var(--surface-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.1);
 }
 
 .schedule-item.is-hidden {
@@ -283,10 +322,211 @@ h2 {
   position: absolute;
   top: 16px;
   right: 18px;
-  width: 78px;
-  height: 64px;
+  width: 82px;
+  height: 66px;
   pointer-events: none;
   filter: drop-shadow(0 4px 8px rgba(219, 39, 119, 0.16));
+  animation: stickerFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+/* PPT-style Slideshow Overlay */
+.ppt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(58, 25, 41, 0.52);
+  backdrop-filter: blur(8px);
+}
+
+.ppt-overlay.is-open {
+  display: flex;
+  animation: overlayFadeIn 0.25s ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ppt-stage {
+  position: relative;
+  width: min(920px, 100%);
+  min-height: 460px;
+  background: linear-gradient(145deg, #ffffff 0%, #fff0f6 55%, #fce7f3 100%);
+  border: 2.5px solid #f9a8d4;
+  border-radius: 28px;
+  padding: 36px 40px 28px;
+  box-shadow: 0 24px 60px rgba(58, 25, 41, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.ppt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ppt-counter {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary-hover);
+  background: #fce7f3;
+  border: 1px solid #f9a8d4;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.ppt-close-btn {
+  border: 1.5px solid #f9a8d4;
+  background: #ffffff;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ppt-close-btn:hover {
+  background: #fce7f3;
+  color: var(--primary-hover);
+}
+
+.ppt-slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0 20px;
+}
+
+.ppt-slide-body.anim-next {
+  animation: slideFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ppt-slide-body.anim-prev {
+  animation: slideFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(36px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-36px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.ppt-kicker {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-hover);
+  background: #fff5f9;
+  border: 1px solid #f9a8d4;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.ppt-slide-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  line-height: 1.2;
+  color: #321222;
+}
+
+.ppt-slide-text {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.ppt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ppt-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #fbcfe8;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+
+.ppt-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #fbcfe8;
+  padding-top: 16px;
+}
+
+.ppt-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ppt-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: none;
+  background: #f9a8d4;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease, width 0.2s ease;
+}
+
+.ppt-dot.active {
+  width: 24px;
+  background: var(--primary);
 }
 
 .site-footer {
@@ -305,7 +545,8 @@ h2 {
 
 @media (max-width: 720px) {
   .hero-card,
-  .panel {
+  .panel,
+  .ppt-stage {
     padding: 22px;
   }
 
