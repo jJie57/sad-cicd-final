@@ -7,232 +7,216 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Cursor Spotlight Glow -->
+  <!-- Pink Cursor Spotlight Glow Everywhere -->
   <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
-  <!-- Floating Pastel Stickers -->
-  <div class="sticker-badge cat-sticker" aria-hidden="true">🐱✨</div>
-  <div class="sticker-badge butterfly-sticker" aria-hidden="true">🦋🌸</div>
-
-  <!-- Top Navigation -->
-  <header class="navbar">
-    <div class="nav-brand">
-      <span class="brand-icon">🎀</span>
-      <span class="brand-title">EventHub</span>
+  <!-- TAP TO OPEN WELCOME COVER (Bago Mabuksan ang Website) -->
+  <div id="welcomeCover" class="welcome-cover">
+    <div class="cover-card glow-box" id="tapToOpenCover" role="button" tabindex="0">
+      <div class="cover-stickers">🐱✨ 🎀 🦋🌸</div>
+      <span class="pill-tag">You're Invited • December 16, 2026</span>
+      <h1>Annual Youth &amp; Community Showcase 2026</h1>
+      <p>Welcome to <strong>EventHub</strong>! Tap below to open the full event page.</p>
+      <div class="tap-open-prompt">✨ Tap Anywhere to Open ✨</div>
     </div>
+  </div>
 
-    <nav class="nav-tabs" aria-label="Page sections">
-      <button class="nav-tab active" data-view="home">Home</button>
-      <button class="nav-tab" data-view="schedule">Schedule</button>
-      <button class="nav-tab" data-view="faq">Highlights &amp; FAQ</button>
-      <button class="nav-tab" data-view="notify">Get Notified</button>
-      <button class="nav-tab" data-view="all">All</button>
-    </nav>
+  <!-- MAIN WEBSITE CONTENT (Lilitaw Pagka-Tap ng Cover) -->
+  <div id="mainApp" class="hidden">
+    <!-- Floating Pastel Stickers -->
+    <div class="sticker-badge cat-sticker" aria-hidden="true">🐱✨</div>
+    <div class="sticker-badge butterfly-sticker" aria-hidden="true">🦋🌸</div>
 
-    <button id="openSlideshowBtn" class="slideshow-btn">✨ Slideshow Mode</button>
-  </header>
+    <!-- Top Navigation -->
+    <header class="navbar">
+      <div class="nav-brand">
+        <span class="brand-icon">🎀</span>
+        <span class="brand-title">EventHub</span>
+      </div>
 
-  <main class="container">
-    <!-- HOME SECTION -->
-    <section id="section-home" class="page-section">
-      <div class="hero-card glow-box">
-        <span class="pill-tag">🌸 Public Community Event • Free Admission</span>
-        <h1>Annual Youth &amp; Community Showcase 2026</h1>
-        <p class="hero-subtitle">
-          Hover over any card to light it up, <strong>Tap to Open</strong> details, or register your
-          <strong>Name &amp; Email</strong> so you get notified if the schedule or venue changes.
-        </p>
+      <nav class="nav-tabs" aria-label="Page sections">
+        <button class="nav-tab active" data-view="home">Home</button>
+        <button class="nav-tab" data-view="schedule">Schedule</button>
+        <button class="nav-tab" data-view="faq">Highlights &amp; FAQ</button>
+        <button class="nav-tab" data-view="notify">Get Notified</button>
+        <button class="nav-tab" data-view="all">All</button>
+      </nav>
 
-        <div class="info-grid">
-          <div class="info-box tap-card glow-box" role="button" tabindex="0" aria-expanded="false">
-            <div class="tap-card-top">
+      <button id="openSlideshowBtn" class="slideshow-btn">✨ Slideshow Mode</button>
+    </header>
+
+    <main class="container">
+      <!-- HOME SECTION -->
+      <section id="section-home" class="page-section">
+        <div class="hero-card glow-box">
+          <span class="pill-tag">🌸 Public Community Event • Free Admission</span>
+          <h1>Annual Youth &amp; Community Showcase 2026</h1>
+          <p class="hero-subtitle">
+            A vibrant celebration of local youth talent, creative exhibits, and community workshops.
+            Register your <strong>Name &amp; Email</strong> below so you get notified if any details change!
+          </p>
+
+          <div class="info-grid">
+            <div class="info-box glow-box">
               <span class="info-label">📅 Date &amp; Time</span>
-              <span class="tap-badge">✨ Tap to Open</span>
+              <strong>December 16, 2026 • 8:00 AM – 5:00 PM</strong>
+              <p class="box-detail">Gates open at 7:30 AM with morning exhibits and afternoon stage performances.</p>
             </div>
-            <strong>December 16, 2026</strong>
-            <p class="tap-detail">Gates open at 7:30 AM. Main program runs from 8:00 AM to 5:00 PM with morning exhibits and afternoon performances.</p>
-          </div>
 
-          <div class="info-box tap-card glow-box" role="button" tabindex="0" aria-expanded="false">
-            <div class="tap-card-top">
+            <div class="info-box glow-box">
               <span class="info-label">📍 Venue</span>
-              <span class="tap-badge">✨ Tap to Open</span>
+              <strong>Barangay Covered Court &amp; Stage</strong>
+              <p class="box-detail">Barangay Tinambacan Covered Court, Jaro, Leyte. Open seating for all guests.</p>
             </div>
-            <strong>Barangay Covered Court</strong>
-            <p class="tap-detail">Located at the Barangay Tinambacan Covered Court &amp; Community Stage, Jaro, Leyte. Free seating for all attendees.</p>
-          </div>
 
-          <div class="info-box tap-card glow-box" role="button" tabindex="0" aria-expanded="false">
-            <div class="tap-card-top">
+            <div class="info-box glow-box">
               <span class="info-label">🎀 Theme</span>
-              <span class="tap-badge">✨ Tap to Open</span>
-            </div>
-            <strong>Empowered Youth, Creative Future</strong>
-            <p class="tap-detail">Celebrating student innovation, local arts, music, and community spirit in a pastel-themed showcase.</p>
-          </div>
-        </div>
-
-        <div class="quick-actions">
-          <button class="primary-btn" onclick="switchView('notify')">🔔 Register for Updates</button>
-          <button class="secondary-btn" onclick="switchView('schedule')">View Schedule →</button>
-          <button class="secondary-btn" onclick="switchView('all')">Show Complete Page (All)</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCHEDULE SECTION -->
-    <section id="section-schedule" class="page-section hidden">
-      <div class="section-card glow-box">
-        <div class="section-header">
-          <div>
-            <h2>🗓️ Event Schedule</h2>
-            <p class="section-desc">Tap any session box to open full details, or filter by time of day.</p>
-          </div>
-          <div class="filter-group">
-            <button class="filter-btn active" data-filter="all">All Sessions</button>
-            <button class="filter-btn" data-filter="morning">Morning</button>
-            <button class="filter-btn" data-filter="afternoon">Afternoon</button>
-          </div>
-        </div>
-
-        <div class="schedule-list" id="scheduleList">
-          <div class="schedule-item tap-card glow-box" data-time="morning" role="button" tabindex="0" aria-expanded="false">
-            <span class="time-badge">08:00 AM</span>
-            <div class="schedule-content">
-              <div class="tap-card-top">
-                <h3>Opening Parade &amp; Welcome Remarks</h3>
-                <span class="tap-badge">✨ Tap to Open</span>
-              </div>
-              <p class="tap-detail">Assembly at the covered court, invocation, national anthem, and opening message from youth leaders.</p>
-            </div>
-          </div>
-
-          <div class="schedule-item tap-card glow-box" data-time="morning" role="button" tabindex="0" aria-expanded="false">
-            <span class="time-badge">10:00 AM</span>
-            <div class="schedule-content">
-              <div class="tap-card-top">
-                <h3>Creative Arts &amp; Tech Booth Exhibits</h3>
-                <span class="tap-badge">✨ Tap to Open</span>
-              </div>
-              <p class="tap-detail">Interactive student web demos, digital poster gallery, pastel photo booth, and community booths.</p>
-            </div>
-          </div>
-
-          <div class="schedule-item tap-card glow-box" data-time="afternoon" role="button" tabindex="0" aria-expanded="false">
-            <span class="time-badge">01:30 PM</span>
-            <div class="schedule-content">
-              <div class="tap-card-top">
-                <h3>Youth Talent Showcase &amp; Cultural Performances</h3>
-                <span class="tap-badge">✨ Tap to Open</span>
-              </div>
-              <p class="tap-detail">Live acoustic music, dance clusters, and spoken word performances on the main community stage.</p>
-            </div>
-          </div>
-
-          <div class="schedule-item tap-card glow-box" data-time="afternoon" role="button" tabindex="0" aria-expanded="false">
-            <span class="time-badge">04:00 PM</span>
-            <div class="schedule-content">
-              <div class="tap-card-top">
-                <h3>Awarding Ceremony &amp; Closing</h3>
-                <span class="tap-badge">✨ Tap to Open</span>
-              </div>
-              <p class="tap-detail">Recognition of standout performers, best exhibit booths, and community volunteers.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HIGHLIGHTS & FAQ SECTION -->
-    <section id="section-faq" class="page-section hidden">
-      <div class="section-card glow-box">
-        <h2>✨ Event Highlights &amp; FAQ</h2>
-        <p class="section-desc">Tap any question card to reveal the answer.</p>
-
-        <div class="faq-grid">
-          <div class="faq-card tap-card glow-box" role="button" tabindex="0" aria-expanded="false">
-            <div class="tap-card-top">
-              <h3>🎟️ Do I need to register or log in?</h3>
-              <span class="tap-badge">✨ Tap to Open</span>
-            </div>
-            <p class="tap-detail">No account login is required to browse the page, and you can optionally register your Name &amp; Email to receive schedule change alerts.</p>
-          </div>
-
-          <div class="faq-card tap-card glow-box" role="button" tabindex="0" aria-expanded="false">
-            <div class="tap-card-top">
-              <h3>🔔 How will I be notified if things change?</h3>
-              <span class="tap-badge">✨ Tap to Open</span>
-            </div>
-            <p class="tap-detail">Registered attendees receive instant update alerts whenever session times, stage lineups, or event notices are updated.</p>
-          </div>
-
-          <div class="faq-card tap-card glow-box" role="button" tabindex="0" aria-expanded="false">
-            <div class="tap-card-top">
-              <h3>📸 Are photos and videos allowed?</h3>
-              <span class="tap-badge">✨ Tap to Open</span>
-            </div>
-            <p class="tap-detail">Yes! Visitors are encouraged to take photos at the pastel photo booth and tag our community page.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REGISTER FOR CHANGE NOTIFICATIONS SECTION -->
-    <section id="section-notify" class="page-section hidden">
-      <div class="section-card glow-box">
-        <span class="pill-tag">🔔 Event Change Alerts</span>
-        <h2>Register for Event Updates</h2>
-        <p class="section-desc">
-          Enter your <strong>Name</strong> and <strong>Email</strong> so we can notify you right away if there are any changes to the schedule, time, or venue.
-        </p>
-
-        <form id="notifyForm" class="notify-form">
-          <div class="form-row">
-            <div class="form-field">
-              <label for="attendeeName">Full Name</label>
-              <input
-                type="text"
-                id="attendeeName"
-                name="attendeeName"
-                placeholder="e.g., Maria Santos"
-                required
-              />
-            </div>
-
-            <div class="form-field">
-              <label for="attendeeEmail">Email Address</label>
-              <input
-                type="email"
-                id="attendeeEmail"
-                name="attendeeEmail"
-                placeholder="e.g., maria@example.com"
-                required
-              />
+              <strong>Empowered Youth, Creative Future</strong>
+              <p class="box-detail">Highlighting student tech demos, local arts, music, and community spirit.</p>
             </div>
           </div>
 
           <div class="quick-actions">
-            <button type="submit" class="primary-btn">🎀 Register for Notifications</button>
-            <button type="button" id="previewAlertBtn" class="secondary-btn">🔔 Preview Change Alert</button>
+            <button class="primary-btn" onclick="switchView('notify')">🔔 Register for Change Alerts</button>
+            <button class="secondary-btn" onclick="switchView('schedule')">View Schedule →</button>
+            <button class="secondary-btn" onclick="switchView('all')">Show Complete Page (All)</button>
           </div>
-        </form>
+        </div>
+      </section>
 
-        <div id="notifyStatus" class="status-banner hidden" role="status"></div>
+      <!-- SCHEDULE SECTION -->
+      <section id="section-schedule" class="page-section hidden">
+        <div class="section-card glow-box">
+          <div class="section-header">
+            <div>
+              <h2>🗓️ Event Schedule</h2>
+              <p class="section-desc">Filter sessions by time of day or view the full lineup.</p>
+            </div>
+            <div class="filter-group">
+              <button class="filter-btn active" data-filter="all">All Sessions</button>
+              <button class="filter-btn" data-filter="morning">Morning</button>
+              <button class="filter-btn" data-filter="afternoon">Afternoon</button>
+            </div>
+          </div>
 
-        <div id="alertPreviewBox" class="alert-preview hidden">
-          <strong>📢 Sample Event Change Notification:</strong>
-          <p id="alertPreviewText">
-            Schedule Update: Afternoon Talent Showcase starts at 1:30 PM at the Barangay Covered Court. Registered emails will be notified first!
+          <div class="schedule-list" id="scheduleList">
+            <div class="schedule-item glow-box" data-time="morning">
+              <span class="time-badge">08:00 AM</span>
+              <div>
+                <h3>Opening Parade &amp; Welcome Remarks</h3>
+                <p>Assembly at the covered court, invocation, national anthem, and opening message from youth leaders.</p>
+              </div>
+            </div>
+
+            <div class="schedule-item glow-box" data-time="morning">
+              <span class="time-badge">10:00 AM</span>
+              <div>
+                <h3>Creative Arts &amp; Tech Booth Exhibits</h3>
+                <p>Interactive student web demos, digital poster gallery, pastel photo booth, and community booths.</p>
+              </div>
+            </div>
+
+            <div class="schedule-item glow-box" data-time="afternoon">
+              <span class="time-badge">01:30 PM</span>
+              <div>
+                <h3>Youth Talent Showcase &amp; Cultural Performances</h3>
+                <p>Live acoustic music, dance clusters, and spoken word performances on the main community stage.</p>
+              </div>
+            </div>
+
+            <div class="schedule-item glow-box" data-time="afternoon">
+              <span class="time-badge">04:00 PM</span>
+              <div>
+                <h3>Awarding Ceremony &amp; Closing</h3>
+                <p>Recognition of standout performers, best exhibit booths, and community volunteers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIGHLIGHTS & FAQ SECTION -->
+      <section id="section-faq" class="page-section hidden">
+        <div class="section-card glow-box">
+          <h2>✨ Event Highlights &amp; FAQ</h2>
+          <p class="section-desc">Everything attendees need to know before arriving.</p>
+
+          <div class="faq-grid">
+            <div class="faq-card glow-box">
+              <h3>🎟️ Do I need to log in to view this page?</h3>
+              <p>No login is required to browse the event info page. You can optionally register your Name &amp; Email if you want change alerts.</p>
+            </div>
+
+            <div class="faq-card glow-box">
+              <h3>🔔 How will I be notified if things change?</h3>
+              <p>Registered attendees receive instant update alerts whenever session times, stage lineups, or event notices are updated.</p>
+            </div>
+
+            <div class="faq-card glow-box">
+              <h3>📸 Are photos and videos allowed?</h3>
+              <p>Yes! Visitors are encouraged to take photos at the pastel photo booth and tag our community page.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REGISTER FOR CHANGE NOTIFICATIONS SECTION -->
+      <section id="section-notify" class="page-section hidden">
+        <div class="section-card glow-box">
+          <span class="pill-tag">🔔 Event Change Alerts</span>
+          <h2>Register for Event Updates</h2>
+          <p class="section-desc">
+            Enter your <strong>Name</strong> and <strong>Email</strong> so we can notify you right away if there are any changes to the schedule, time, or venue.
           </p>
-        </div>
 
-        <div class="subscribers-box">
-          <h3>Registered for Updates (<span id="subscriberCount">0</span>)</h3>
-          <ul id="subscriberList" class="subscriber-list"></ul>
+          <form id="notifyForm" class="notify-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="attendeeName">Full Name</label>
+                <input
+                  type="text"
+                  id="attendeeName"
+                  name="attendeeName"
+                  placeholder="e.g., Maria Santos"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="attendeeEmail">Email Address</label>
+                <input
+                  type="email"
+                  id="attendeeEmail"
+                  name="attendeeEmail"
+                  placeholder="e.g., maria@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button type="submit" class="primary-btn">🎀 Register for Notifications</button>
+              <button type="button" id="previewAlertBtn" class="secondary-btn">🔔 Preview Change Alert</button>
+            </div>
+          </form>
+
+          <div id="notifyStatus" class="status-banner hidden" role="status"></div>
+
+          <div id="alertPreviewBox" class="alert-preview hidden">
+            <strong>📢 Sample Event Change Notification:</strong>
+            <p id="alertPreviewText">
+              Schedule Update: Afternoon Talent Showcase starts at 1:30 PM at the Barangay Covered Court. Registered emails will be notified first!
+            </p>
+          </div>
+
+          <div class="subscribers-box">
+            <h3>Registered for Updates (<span id="subscriberCount">0</span>)</h3>
+            <ul id="subscriberList" class="subscriber-list"></ul>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <!-- SLIDESHOW MODAL -->
   <div id="slideshowModal" class="modal hidden" role="dialog" aria-modal="true">
