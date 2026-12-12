@@ -7,26 +7,25 @@ document.addEventListener('mousemove', (e) => {
   cursorGlow.style.top = `${e.clientY}px`;
 });
 
-// Tap-to-Open Cards (Click or Enter/Space)
-const tapCards = document.querySelectorAll('.tap-card');
+// Single "Tap to Open" Cover Screen before Entering the Website
+const welcomeCover = document.getElementById('welcomeCover');
+const tapToOpenCover = document.getElementById('tapToOpenCover');
+const mainApp = document.getElementById('mainApp');
 
-tapCards.forEach((card) => {
-  const toggleCard = () => {
-    const isOpen = card.classList.toggle('open');
-    card.setAttribute('aria-expanded', String(isOpen));
-    const badge = card.querySelector('.tap-badge');
-    if (badge) {
-      badge.textContent = isOpen ? '🌸 Tap to Close' : '✨ Tap to Open';
-    }
-  };
+function openWebsite() {
+  welcomeCover.classList.add('fade-out');
+  setTimeout(() => {
+    welcomeCover.classList.add('hidden');
+    mainApp.classList.remove('hidden');
+  }, 350);
+}
 
-  card.addEventListener('click', toggleCard);
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      toggleCard();
-    }
-  });
+tapToOpenCover.addEventListener('click', openWebsite);
+tapToOpenCover.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openWebsite();
+  }
 });
 
 // Navigation Tabs (Specific View vs All)

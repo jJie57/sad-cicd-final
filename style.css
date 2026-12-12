@@ -20,7 +20,6 @@ body {
   background: linear-gradient(135deg, #fff0f6 0%, #f8f0fc 100%);
   color: var(--text-dark);
   min-height: 100vh;
-  padding-bottom: 3rem;
   position: relative;
   overflow-x: hidden;
 }
@@ -32,19 +31,81 @@ body {
 /* Ambient Pink Glow Following the Cursor Everywhere */
 .cursor-glow {
   position: fixed;
-  width: 340px;
-  height: 340px;
+  width: 350px;
+  height: 350px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 105, 180, 0.28) 0%,
-    rgba(218, 119, 242, 0.16) 42%,
+    rgba(255, 105, 180, 0.32) 0%,
+    rgba(218, 119, 242, 0.18) 42%,
     rgba(255, 240, 246, 0) 72%
   );
   pointer-events: none;
   transform: translate(-50%, -50%);
-  z-index: 1;
-  transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  z-index: 99;
+}
+
+/* TAP TO OPEN WELCOME COVER */
+.welcome-cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at top, #ffe3ec 0%, #fff0f6 55%, #f3d9fa 100%);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.welcome-cover.fade-out {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.cover-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid var(--border-pink);
+  border-radius: 30px;
+  max-width: 560px;
+  width: 100%;
+  padding: 2.75rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 16px 40px rgba(230, 73, 128, 0.16);
+}
+
+.cover-stickers {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  animation: floatSticker 2.8s ease-in-out infinite;
+}
+
+.cover-card h1 {
+  font-size: 2.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.cover-card p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.tap-open-prompt {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary-pink), var(--accent-purple));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  box-shadow: 0 0 22px rgba(230, 73, 128, 0.45);
+  animation: pulseTap 1.8s infinite;
+}
+
+@keyframes pulseTap {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
 }
 
 /* Box Hover Light-Up Effect */
@@ -56,68 +117,11 @@ body {
 
 .glow-box:hover {
   border-color: #ff6b9d;
+  background-color: #fff7fb;
   box-shadow:
-    0 0 22px rgba(255, 105, 180, 0.38),
-    0 8px 28px rgba(230, 73, 128, 0.18);
+    0 0 24px rgba(255, 105, 180, 0.42),
+    0 8px 28px rgba(230, 73, 128, 0.2);
   transform: translateY(-3px);
-}
-
-/* Tap-to-Open Interactive Cards */
-.tap-card {
-  cursor: pointer;
-  user-select: none;
-}
-
-.tap-card:hover {
-  background: #fff5f9;
-}
-
-.tap-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.tap-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--primary-pink);
-  background: #ffffff;
-  border: 1px solid var(--border-pink);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.tap-card:hover .tap-badge {
-  background: var(--primary-pink);
-  color: #ffffff;
-  box-shadow: 0 0 10px rgba(230, 73, 128, 0.45);
-}
-
-.tap-detail {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  margin-top: 0;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  line-height: 1.55;
-  transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
-}
-
-.tap-card.open .tap-detail {
-  max-height: 180px;
-  opacity: 1;
-  margin-top: 0.65rem;
-}
-
-.tap-card.open {
-  background: #fff8fb;
-  border-color: var(--primary-pink);
-  box-shadow: 0 0 18px rgba(230, 73, 128, 0.22);
 }
 
 /* Floating Stickers */
@@ -131,11 +135,11 @@ body {
   box-shadow: 0 6px 16px rgba(230, 73, 128, 0.15);
   z-index: 20;
   animation: floatSticker 3s ease-in-out infinite;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.25s ease;
 }
 
 .sticker-badge:hover {
-  box-shadow: 0 0 22px rgba(255, 105, 180, 0.6);
+  box-shadow: 0 0 24px rgba(255, 105, 180, 0.65);
 }
 
 .cat-sticker {
@@ -228,7 +232,7 @@ body {
 .container {
   max-width: 960px;
   margin: 2rem auto;
-  padding: 0 1.25rem;
+  padding: 0 1.25rem 3rem;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -278,16 +282,23 @@ h1 {
   background: var(--bg-pink);
   border: 1.5px solid var(--border-pink);
   border-radius: 16px;
-  padding: 1rem;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .info-label {
   font-size: 0.85rem;
   color: var(--primary-pink);
   font-weight: 700;
+}
+
+.box-detail {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-top: 0.25rem;
 }
 
 .quick-actions {
@@ -379,11 +390,17 @@ h1 {
   background: var(--bg-pink);
   border: 1.5px solid var(--border-pink);
   border-radius: 16px;
-  padding: 1rem;
+  padding: 1.1rem;
 }
 
-.schedule-content {
-  flex: 1;
+.schedule-item h3 {
+  margin-bottom: 0.3rem;
+}
+
+.schedule-item p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
 }
 
 .time-badge {
@@ -413,6 +430,13 @@ h1 {
 .faq-card h3 {
   font-size: 1.02rem;
   color: var(--primary-pink);
+  margin-bottom: 0.45rem;
+}
+
+.faq-card p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
 }
 
 /* Notify / Registration Form */
