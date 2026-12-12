@@ -3,12 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAD Final Exam — CI/CD Project</title>
+  <title>Youth &amp; Community Fest 2026 — Event Info</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="brand">EventHub</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#venue">Venue</a>
+      </div>
+    </nav>
+
+    <div id="top" class="hero container">
+      <p class="tag">Public Event Information</p>
+      <h1>Annual Youth &amp; Community Showcase 2026</h1>
+      <p class="lead">
+        Official program guide, activity schedule, and venue reminders for participants, teams, and local attendees.
+      </p>
+      <div class="hero-meta">
+        <span><strong>Date:</strong> December 18, 2026</span>
+        <span><strong>Time:</strong> 8:00 AM – 6:00 PM</span>
+        <span><strong>Venue:</strong> Community Covered Court</span>
+      </div>
+      <a href="#schedule" class="btn">View Full Schedule</a>
+    </div>
+  </header>
+
   <main>
-    <h1>System Analysis &amp; Design Final Exam</h1>
-    <p>Initial setup for my individual CI/CD website project.</p>
+    <section id="about" class="section container">
+      <h2>About the Event</h2>
+      <p>
+        This public informational site helps attendees and participating groups stay updated on event timings,
+        featured segments, and general venue guidelines without requiring an account or sign-in.
+      </p>
+    </section>
+
+    <section id="schedule" class="section container">
+      <div class="section-head">
+        <h2>Program Schedule</h2>
+        <div class="filters" role="group" aria-label="Filter schedule">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="morning">Morning</button>
+          <button type="button" class="filter-btn" data-filter="afternoon">Afternoon</button>
+        </div>
+      </div>
+
+      <div class="schedule-list">
+        <article class="card" data-slot="morning">
+          <span class="badge">8:00 AM</span>
+          <h3>Assembly &amp; Opening Program</h3>
+          <p>Participant roll call, welcome remarks, and official event kickoff.</p>
+        </article>
+        <article class="card" data-slot="morning">
+          <span class="badge">9:30 AM</span>
+          <h3>Cluster Games &amp; Team Brackets</h3>
+          <p>Group matchups and friendly sports rounds across participating clusters.</p>
+        </article>
+        <article class="card" data-slot="afternoon">
+          <span class="badge">1:30 PM</span>
+          <h3>Talent &amp; Stage Showcase</h3>
+          <p>Live group performances, music, and creative presentations.</p>
+        </article>
+        <article class="card" data-slot="afternoon">
+          <span class="badge">4:30 PM</span>
+          <h3>Awarding &amp; Closing Remarks</h3>
+          <p>Recognition of winners, community sponsors, and event wrap-up.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="highlights" class="section container">
+      <h2>Event Highlights</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Team Brackets</h3>
+          <p>Organized group divisions designed for fair and energetic competition.</p>
+        </article>
+        <article class="card">
+          <h3>Stage Performances</h3>
+          <p>Local youth talent and collaborative routines showcased live on stage.</p>
+        </article>
+        <article class="card">
+          <h3>Open Community Access</h3>
+          <p>Free admission for families, supporters, and visitors throughout the day.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="venue" class="section container">
+      <h2>Venue &amp; Reminders</h2>
+      <ul class="info-list">
+        <li>Participants should arrive at least 30 minutes before their scheduled segment.</li>
+        <li>Keep walkways, entrances, and emergency exits clear at all times.</li>
+        <li>Follow on-site announcements from event coordinators for schedule updates.</li>
+      </ul>
+    </section>
   </main>
+
+  <footer class="footer container">
+    <p>Event Info Page &bull; System Analysis &amp; Design Final Exam</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
